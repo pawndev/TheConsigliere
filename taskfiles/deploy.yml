@@ -1,0 +1,45 @@
+version: '3'
+
+tasks:
+
+  next:
+    desc: Deploy to NextUI device via ADB
+    cmds:
+      - adb shell rm -rf /mnt/SDCARD/Tools/tg5040/TheConsigliere.pak
+      - adb push dist/TheConsigliere.pak /mnt/SDCARD/Tools/tg5040
+    silent: true
+
+  muos-sd1:
+    desc: Deploy to muOS device via ADB (SD1)
+    cmds:
+      - adb shell rm -rf /mnt/mmc/MUOS/application/TheConsigliere
+      - adb push dist/muOS/TheConsigliere /mnt/mmc/MUOS/application
+    silent: true
+
+  muos-sd2:
+    desc: Deploy to muOS device via ADB (SD2)
+    cmds:
+      - adb shell rm -rf /mnt/sdcard/MUOS/application/TheConsigliere
+      - adb push dist/muOS/TheConsigliere /mnt/sdcard/MUOS/application
+    silent: true
+
+  knulli:
+    desc: Deploy to Knulli device via ADB
+    cmds:
+      - adb shell rm -rf /userdata/roms/ports/TheConsigliere
+      - adb push dist/Knulli/TheConsigliere /userdata/roms/ports
+    silent: true
+
+  rocknix:
+    desc: Deploy to ROCKNIX device via ADB
+    cmds:
+      - adb shell rm -rf /storage/roms/ports/TheConsigliere
+      - adb push dist/ROCKNIX/TheConsigliere /storage/roms/ports
+    silent: true
+
+  batocera:
+    desc: Deploy to Batocera device via ADB
+    cmds:
+      - adb shell rm -rf /userdata/roms/ports/TheConsigliere
+      - adb push dist/Batocera-arm64/TheConsigliere /userdata/roms/ports
+    silent: true

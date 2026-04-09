@@ -1,0 +1,128 @@
+version: '3'
+
+tasks:
+
+  all:
+    desc: Package for all platforms
+    deps: [ next, muos, knulli, spruce, rocknix, trimui, allium, onion, minui, batocera, batocera-x86, batocera-amd64 ]
+    cmds:
+      - echo "Packaging complete (13 platforms)"
+    silent: true
+
+  next:
+    cmds:
+      - rm -rf dist/TheConsigliere.pak
+      - mkdir -p dist/TheConsigliere.pak/lib
+      - cp build64/theconsigliere scripts/NextUI/launch.sh LICENSE dist/TheConsigliere.pak
+      - cp -R build64/lib/* dist/TheConsigliere.pak/lib/
+      - chmod a+x dist/TheConsigliere.pak/theconsigliere dist/TheConsigliere.pak/launch.sh
+    silent: true
+
+  muos:
+    cmds:
+      - rm -rf dist/muOS dist/TheConsigliere.muxapp
+      - mkdir -p dist/muOS/TheConsigliere/lib
+      - cp build64/theconsigliere scripts/muOS/mux_launch.sh LICENSE dist/muOS/TheConsigliere
+      - cp -R build64/lib/* dist/muOS/TheConsigliere/lib/
+      - chmod a+x dist/muOS/TheConsigliere/theconsigliere dist/muOS/TheConsigliere/mux_launch.sh
+      - cd dist/muOS && zip -qr ../TheConsigliere.muxapp TheConsigliere
+    silent: true
+
+  knulli:
+    cmds:
+      - rm -rf dist/Knulli
+      - mkdir -p dist/Knulli/TheConsigliere/lib
+      - cp build64/theconsigliere scripts/Knulli/TheConsigliere.sh LICENSE dist/Knulli/TheConsigliere
+      - cp -R build64/lib/* dist/Knulli/TheConsigliere/lib/
+      - chmod a+x dist/Knulli/TheConsigliere/theconsigliere dist/Knulli/TheConsigliere/TheConsigliere.sh
+    silent: true
+
+  spruce:
+    cmds:
+      - rm -rf dist/Spruce
+      - mkdir -p dist/Spruce/TheConsigliere/theconsigliere/lib64
+      - mkdir -p dist/Spruce/TheConsigliere/theconsigliere/lib32/{miyoo,a30}
+      - cp scripts/Spruce/* LICENSE dist/Spruce/TheConsigliere
+      - cp build64/theconsigliere dist/Spruce/TheConsigliere/theconsigliere/theconsigliere64
+      - cp build32/theconsigliere dist/Spruce/TheConsigliere/theconsigliere/theconsigliere32
+      - cp -R build64/lib/* dist/Spruce/TheConsigliere/theconsigliere/lib64/
+      - chmod a+x dist/Spruce/TheConsigliere/theconsigliere/theconsigliere32 dist/Spruce/TheConsigliere/theconsigliere/theconsigliere64 dist/Spruce/TheConsigliere/launch.sh
+    silent: true
+
+  allium:
+    cmds:
+      - rm -rf dist/Allium
+      - mkdir -p dist/Allium/TheConsigliere.pak/theconsigliere/lib
+      - cp -R scripts/Allium/* dist/Allium/TheConsigliere.pak
+      - cp build32/theconsigliere LICENSE dist/Allium/TheConsigliere.pak/theconsigliere
+    silent: true
+
+  onion:
+    cmds:
+      - rm -rf dist/Onion
+      - mkdir -p dist/Onion/TheConsigliere/theconsigliere/lib
+      - cp -R scripts/Onion/* dist/Onion/TheConsigliere
+      - cp build32/theconsigliere LICENSE dist/Onion/TheConsigliere/theconsigliere
+    silent: true
+
+  rocknix:
+    cmds:
+      - rm -rf dist/ROCKNIX
+      - mkdir -p dist/ROCKNIX/TheConsigliere/lib
+      - cp scripts/ROCKNIX/TheConsigliere.sh dist/ROCKNIX/
+      - cp build64/theconsigliere LICENSE dist/ROCKNIX/TheConsigliere/
+      - cp -R build64/lib/* dist/ROCKNIX/TheConsigliere/lib/
+      - chmod a+x dist/ROCKNIX/TheConsigliere/theconsigliere dist/ROCKNIX/TheConsigliere.sh
+    silent: true
+
+  trimui:
+    cmds:
+      - rm -rf dist/Trimui
+      - mkdir -p dist/Trimui/TheConsigliere/theconsigliere/lib
+      - cp scripts/Trimui/* LICENSE dist/Trimui/TheConsigliere
+      - cp build64/theconsigliere dist/Trimui/TheConsigliere/theconsigliere
+      - cp -R build64/lib/* dist/Trimui/TheConsigliere/theconsigliere/lib/
+      - chmod a+x dist/Trimui/TheConsigliere/theconsigliere/theconsigliere dist/Trimui/TheConsigliere/launch.sh
+    silent: true
+
+  minui:
+    cmds:
+      - rm -rf dist/MinUI
+      - mkdir -p dist/MinUI/TheConsigliere.pak/lib64
+      - mkdir -p dist/MinUI/TheConsigliere.pak/lib32
+      - cp build64/theconsigliere dist/MinUI/TheConsigliere.pak/theconsigliere64
+      - cp build32/theconsigliere dist/MinUI/TheConsigliere.pak/theconsigliere32
+      - cp scripts/MinUI/launch.sh LICENSE dist/MinUI/TheConsigliere.pak
+      - cp -R build64/lib/* dist/MinUI/TheConsigliere.pak/lib64/
+      - chmod a+x dist/MinUI/TheConsigliere.pak/theconsigliere64 dist/MinUI/TheConsigliere.pak/theconsigliere32 dist/MinUI/TheConsigliere.pak/launch.sh
+    silent: true
+
+  batocera:
+    cmds:
+      - rm -rf dist/Batocera-arm64
+      - mkdir -p dist/Batocera-arm64/TheConsigliere/lib
+      - cp scripts/Batocera/TheConsigliere.sh dist/Batocera-arm64/
+      - cp build64/theconsigliere LICENSE dist/Batocera-arm64/TheConsigliere/
+      - cp -R build64/lib/* dist/Batocera-arm64/TheConsigliere/lib/
+      - chmod a+x dist/Batocera-arm64/TheConsigliere/theconsigliere dist/Batocera-arm64/TheConsigliere.sh
+    silent: true
+
+  batocera-x86:
+    cmds:
+      - rm -rf dist/Batocera-x86
+      - mkdir -p dist/Batocera-x86/TheConsigliere/lib
+      - cp scripts/Batocera/TheConsigliere.sh dist/Batocera-x86/
+      - cp buildx86/theconsigliere LICENSE dist/Batocera-x86/TheConsigliere/
+      - cp -R buildx86/lib/* dist/Batocera-x86/TheConsigliere/lib/
+      - chmod a+x dist/Batocera-x86/TheConsigliere/theconsigliere dist/Batocera-x86/TheConsigliere.sh
+    silent: true
+
+  batocera-amd64:
+    cmds:
+      - rm -rf dist/Batocera-amd64
+      - mkdir -p dist/Batocera-amd64/TheConsigliere/lib
+      - cp scripts/Batocera/TheConsigliere.sh dist/Batocera-amd64/
+      - cp build/theconsigliere LICENSE dist/Batocera-amd64/TheConsigliere/
+      - cp -R build/lib/* dist/Batocera-amd64/TheConsigliere/lib/
+      - chmod a+x dist/Batocera-amd64/TheConsigliere/theconsigliere dist/Batocera-amd64/TheConsigliere.sh
+    silent: true

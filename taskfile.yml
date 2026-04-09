@@ -1,0 +1,67 @@
+version: '3'
+
+output: prefixed
+
+includes:
+  build: ./taskfiles/build.yml
+  code: ./taskfiles/code.yml
+  deploy: ./taskfiles/deploy.yml
+  package: ./taskfiles/package.yml
+  zip: ./taskfiles/zip.yml
+
+vars:
+  IMAGE_NAME: consigliere-build
+  CONTAINER_NAME: consigliere-extract
+  LABEL: app.theconsigliere.build=true
+  NO_CACHE: ""
+  VERSION_ARG: '{{if .CONSIGLIERE_VERSION}}--build-arg CONSIGLIERE_VERSION={{.CONSIGLIERE_VERSION}}{{end}}'
+
+tasks:
+
+  default:
+    desc: List available tasks
+    cmds:
+      - task --list
+    silent: true
+
+  clean:
+    desc: Remove build artifacts and dangling Docker images
+    cmds:
+      - rm -rf build64 build buildx86 build32 dist *.log
+      - docker image prune --filter "label={{.LABEL}}" -f >/dev/null 2>&1 || true
+    silent: true
+
+  all:
+    desc: Build and package for all platforms
+    vars:
+      LOCAL: "false"
+    deps:
+      - task: build:arm64
+        vars: { LOCAL: "{{.LOCAL}}" }
+      - task: build:arm32
+        vars: { LOCAL: "{{.LOCAL}}" }
+      - task: build:x86
+      - task: build:amd64
+    cmds:
+      - task: package:all
+    silent: true
+
+  all-arm64:
+    desc: Build and package for all ARM64 platforms
+    cmds:
+      - task: build:arm64
+      - task: package:next
+      - task: package:muos
+      - task: package:knulli
+      - task: package:spruce
+      - task: package:rocknix
+      - task: package:trimui
+    silent: true
+
+  all-arm32:
+    desc: Build and package for all ARM32 platforms
+    cmds:
+      - task: build:arm32
+      - task: package:allium
+      - task: package:onion
+    silent: true

@@ -1,0 +1,70 @@
+version: '3'
+
+tasks:
+
+  all:
+    desc: Zip for all platforms
+    deps: [ next, muos, knulli, spruce, rocknix, trimui, allium, onion, minui, batocera, batocera-x86, batocera-amd64 ]
+    cmds:
+      - echo "Zip complete (13 platforms)"
+    silent: true
+
+  next:
+    cmds:
+      - cd dist/TheConsigliere.pak && zip -r ../TheConsigliere.pak.zip .
+    silent: true
+
+  muos:
+    cmds:
+      - cd dist/muOS && zip -r TheConsigliere.muxapp TheConsigliere && mv TheConsigliere.muxapp ../TheConsigliere.muxapp
+    silent: true
+
+  knulli:
+    cmds:
+      - cd dist/Knulli && zip -r ../TheConsigliere-Knulli.zip TheConsigliere
+    silent: true
+
+  spruce:
+    cmds:
+      - cd dist/Spruce && zip -r TheConsigliere.spruce.zip TheConsigliere && mv TheConsigliere.spruce.zip ../TheConsigliere.spruce.zip
+    silent: true
+
+  allium:
+    cmds:
+      - cd dist/Allium && zip -r ../TheConsigliere-Allium.zip TheConsigliere.pak
+    silent: true
+
+  onion:
+    cmds:
+      - cd dist/Onion && zip -r ../TheConsigliere-Onion.zip TheConsigliere
+    silent: true
+
+  rocknix:
+    cmds:
+      - cd dist/ROCKNIX && zip -r ../TheConsigliere-ROCKNIX.zip TheConsigliere.sh TheConsigliere
+    silent: true
+
+  trimui:
+    cmds:
+      - cd dist/Trimui && zip -r ../TheConsigliere-Trimui.zip TheConsigliere
+    silent: true
+
+  minui:
+    cmds:
+      - cd dist/MinUI && zip -r ../TheConsigliere-MinUI.zip TheConsigliere.pak
+    silent: true
+
+  batocera:
+    cmds:
+      - cd dist/Batocera-arm64 && zip -r ../TheConsigliere-Batocera-arm64.zip TheConsigliere.sh TheConsigliere
+    silent: true
+
+  batocera-x86:
+    cmds:
+      - cd dist/Batocera-x86 && zip -r ../TheConsigliere-Batocera-x86.zip TheConsigliere.sh TheConsigliere
+    silent: true
+
+  batocera-amd64:
+    cmds:
+      - cd dist/Batocera-amd64 && zip -r ../TheConsigliere-Batocera-amd64.zip TheConsigliere.sh TheConsigliere
+    silent: true

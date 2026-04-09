@@ -1,0 +1,8 @@
+#!/bin/sh
+CUR_DIR="$(dirname "$0")"
+cd "$CUR_DIR"/theconsigliere || exit 1
+
+export CFW=TRIMUI
+export LD_LIBRARY_PATH=$CUR_DIR/lib:$LD_LIBRARY_PATH
+
+./theconsigliere

@@ -1,0 +1,8 @@
+{
+  "name": "TheConsigliere",
+  "version": "v0.1.0",
+  "type": "TOOL",
+  "description": "Input logger and tester for retro emulation consoles.",
+  "author": "",
+  "launch": "launch.sh"
+}
